@@ -277,6 +277,7 @@ new Hymn("Alleluia, Alleluia, give thanks", 268, "", "", "https://www.youtube.co
 new Hymn("Alleluia, sing to Jesus", 644, "", "", "https://www.youtube.com/embed/UJDWFYIkBns?si=FjlGK0j-FEm0vRXU");
 new Hymn("Amazing Grace", 846, "", "", "https://www.youtube.com/embed/HsCp5LG_zNE?si=SVRmh5evJYOhTVy8");
 new Hymn("An upper room", 248, "", "", "https://www.youtube.com/embed/KZ2iohk3CJw?si=E-CD-YELABrUw8Jk")
+new Hymn("Angels we have heard in heaven", 130, "", "", "https://youtu.be/kYVoAKvDsLU?si=Zl6tIFdMXL9eIlIk&t=14")
 new Hymn("Away in a manger", 137, "", "", "https://www.youtube.com/embed/pbQpEdwGEXo?si=dIUAVhZPWvCh3R6i");
 new Hymn("As I kneel before you", 360, "", "", "https://www.youtube.com/embed/BYv6E9xnJ1U?si=W5qvVIl1dVdmlVEA");
 new Hymn("As the deer longs", 214, "", "", "https://www.youtube.com/embed/oENImc-U1dc?si=29REO6eWepKuJCVY")
@@ -375,6 +376,7 @@ new Hymn("Laudate Dominum2", 730, "", "", "https://www.youtube.com/embed/JXWFKSP
 new Hymn("Lead kindly light", 961, "", "", "https://www.youtube.com/embed/8fNjEgbsNmI?si=y1lmr0W-B810vtiZ")
 new Hymn("Like a sea without a shore", 84, "", "", "https://www.youtube.com/embed/vz9b4_P_PNs?si=W1u-nI90xKVbQhFQ")
 new Hymn("Living Lord", 772, "", "", "https://www.youtube.com/embed/QA_g98O42Q4?si=gN2wLtm1K_HrDzUL")
+new Hymn("Lo, he comes with clouds descending", 109, "", "", "https://youtu.be/w98-VuKi-4Q?si=O-RQtmY66sDGyQ_H")
 new Hymn("Long ago prophets knew", 116, "", "", "https://www.youtube.com/embed/OeLA1LhqFA4?si=Y_jd5YhNoRzLi9ae");
 new Hymn("Lord for tomorrow and its needs", 940, "", "", "https://www.youtube.com/embed/yBaDH1jHWI4?si=1XE-kKbuSTed_yK_")
 new Hymn("Lord of all hopefulness", 969, "", "", "https://www.youtube.com/embed/fxEuqZ_4iI0?si=vxAYvDdp-QoMbhzO");
@@ -388,6 +390,7 @@ new Hymn("My God accept my heart this day", 872, "", "", "https://www.youtube.co
 new Hymn("My God loves me", 499 + "(CFE)", "", "", "https://www.youtube.com/embed/ht7lnPyzOdY?si=HJZMTE13CCOpT_3e&start=16")
 new Hymn("My song is love unknown", 752, "", "", "https://www.youtube.com/embed/Nv2bipRf1xo?si=EULjdoDQMr-asu6d");
 new Hymn("My soul proclaims you, mighty God", 340 + ' (' + 846 + ')', "", "", "https://www.youtube.com/embed/j7wIiuSBmSw?si=15WfGIlp3IQiWJsR")
+new Hymn("Now let your servant go in peace", 177, "", "", "https://youtu.be/BrCv5qcfoz8?si=sPl12o5Nsk6qoe9G")
 new Hymn("Now the green blade riseth", 278, "", "", "https://www.youtube.com/embed/t_-6-VKu8SM?si=lhMNDR8p0egeFFeM")
 new Hymn("O bread of heaven", 662, "", "", "https://www.youtube.com/embed/rJvy4FbqJXY?si=Kq_cDr2usbnT0adV");
 new Hymn("O Come all ye faithful", 159, "", "", "https://www.youtube.com/embed/8ZYZEr3JtZY?si=ZRXVkFmw8cKqnLO1");
@@ -445,7 +448,7 @@ new Hymn("The angel Gabriel", 113, "", "", "https://www.youtube.com/embed/pliqOb
 new Hymn("The Church's One Foundation", 830, "", "", "https://www.youtube.com/embed/1ooRvCyULoU?si=c381yxAE3XBSKWhi");
 new Hymn("The day of Resurrection", 283, "", "", "https://www.youtube.com/embed/49hPB6NTVEE?si=UjT6P_mLMGsWZQxs")
 new Hymn("The day thou gavest", 679, "", "", "https://www.youtube.com/embed/FlCF3-aDpb0?si=kW0cJBR8-Y2CVfwP")
-new Hymn("The first Noel", 150, "", "", "https://www.youtube.com/embed/1mItWsC8RtM?si=_cbhrtdvUladP4Yn");
+new Hymn("The first Nowell", 150, "", "", "https://www.youtube.com/embed/1mItWsC8RtM?si=_cbhrtdvUladP4Yn");
 new Hymn("The king of glory comes", 107, "", "", "https://www.youtube.com/embed/aTl1Q8yudfM?si=x0GFpzoPCkMWtZRA");
 new Hymn("The kingdom of God", 821, "", "", "https://www.youtube.com/embed/Sy8EHdPYXhk?si=AbkI0NFd_ojkJ0gn&amp;end=126")
 new Hymn("The light of Christ", 747, "", "", "https://www.youtube.com/embed/ylgeOR1LT_s?si=_01aQwXMVrFL7dOY");
@@ -501,7 +504,7 @@ new Liturgy(new Date("29 jun 2023"), "Saints Peter & Paul", "A", "Chris", ["Our 
 new Liturgy(new Date("08 dec 2024"), "2nd Sunday Advent", "C", "Chris", ["On jordan's bank", "praise to you o christ our saviour", "this is my body", "holy virgin by god's decree"])
 new Liturgy(new Date("15 dec 2024"), "3rd Sunday Advent", "C", "Chris", ["the voice of god", "holy is his name", "the king of glory comes", "blessed virgin mother"]);
 new Liturgy(new Date("22 dec 2024"), "4th Sunday Advent", "C", "Chris", ["long ago prophets knew", "the angel gabriel", "in the breaking of the bread", "o mary conceived in the grace of your son"]);
-new Liturgy(new Date("24 dec 2024"), "Christmas Eve", "C", "Chris", ["on christmas night all christians sing", "it came upon the midnight clear", "once in royal david's city", "the first noel"]);
+new Liturgy(new Date("24 dec 2024"), "Christmas Eve", "C", "Chris", ["on christmas night all christians sing", "it came upon the midnight clear", "once in royal david's city", "the first Nowell"]);
 new Liturgy(new Date("25 dec 2024"), "Christmas Day", "C", "Chris", ["unto us is born a son", "hark the herald angels sing", "silent night", "o come all ye faithful"]);
 new Liturgy(new Date("29 dec 2024"), "Feast of Holy Family", "C", "Chris", ["what child is this", "in the bleak mid-winter", "bread of life", "sing of mary, pure and lowly"]);
 new Liturgy(new Date("01 jan 2025"), "Mary the Holy mother of God", "C", "Chris", ["I'll sing a hymn to mary", "hail queen of heaven", "as i kneel before you", "holy virgin by god's decree"]);
@@ -567,7 +570,7 @@ new Liturgy(new Date("24 Dec 2025"), "Christmas Eve (St Pauls)", "A", 'Julian', 
 new Liturgy(new Date("25 Dec 2025"), "Christmas Day", 'A', 'Julian', ["Hark the Herald Angels Sing", "Once in Royal David's City", "Away in a Manger", "Ding dong! Merrily on high"])
 new Liturgy(new Date("28 Dec 2025"), "1st Sunday after Christmas", "A", "Julian", ["Come to the Manger", "Jesus, my Lord, my God, my All", "It came upon the Midnight clear", "Sing of Mary, Pure and Lowly"])
 new Liturgy(new Date("4 Jan 2026"), "2nd Sunday after Christmas", "A", "Julian", ["Go Tell it on the Mountain", "As with Gladness Men of Old", "See Amid the Winter's Snow", "Virgin Wholly Marvellous"])
-new Liturgy(new Date("11 Jan 2026"), "The Baptism of the Lord", "A", "Julian", ["We Three Kings", "The First Noel", "What Child is This", "O Purest of Creatures"])
+new Liturgy(new Date("11 Jan 2026"), "The Baptism of the Lord", "A", "Julian", ["We Three Kings", "The First Nowell", "What Child is This", "O Purest of Creatures"])
 new Liturgy(new Date("18 Jan 2026"), "2nd Sunday in Ordinary Time", "A", "Julian", ["Tell out my soul", "Bread of Life", "A New Commandment", "O Lady, full of God's own grace"])
 new Liturgy(new Date("25 Jan 2026"), "3rd Sunday in Ordinary Time", "A", "Julian", ["He who would valiant be", "Here we bring you", "Songs of Thankfulness and Praise", "I'll Sing a hymn to Mary"])
 new Liturgy(new Date("1 Feb 2026"), "4th Sunday in Ordingary Time", "A", "Chris", ["All my hope on God is founded", "We come to your feast", "All that I am", "Holy is his name"])
@@ -623,13 +626,17 @@ new Liturgy(new Date("1 Nov 2026"), "All saints day", "A", "Julian", ["For all t
 new Liturgy(new Date("8 Nov 2026"), "Remembrance Sunday", "A", "Julian", ["The day thou gavest", "O God our help in ages past", "O come and mourn with me awhile", "He who would valiant be"], "", "For you my soul is thirsting, O Lord, my God.")
 new Liturgy(new Date("15 Nov 2026"), "33rd Sunday in Ordinary Time", "A", "Julian", ["Hills of the North rejoice", "Sweet heart of Jesus", "All that I am", "Immaculate Mary"], "", "Blessed are all who fear the Lord.")
 new Liturgy(new Date("22 Nov 2026"), "Christ the King", "A", "Julian", ["Hail redeemer King divine", "Crown him with many crowns", "Lord for tomorrow and its needs", "Our God reigns"], "", "The Lord is my shepherd; there is nothing I shall want.")
-new Liturgy(new Date("29 Nov 2026"), "1st Sunday of Advent", "A", "Julian", ["Guide me O thou great redeemer", "Hail to the Lord's annointed", "freely freely", "Christ be our light"], "", "Bring us back, O God; let your face shine forth, and we shall be saved.")
-new Liturgy(new Date("6 Dec 2026"), "2nd Sunday of Advent", "A", "Julian", ["Tell out my soul", "O come, O come emmanuel", "Hark! a herald voice is calling", "O lady, full of God's own grace"])
-
+new Liturgy(new Date("29 Nov 2026"), "1st Sunday of Advent", "B", "Julian", ["Guide me O thou great redeemer", "Hail to the Lord's annointed", "freely freely", "Christ be our light"], "", "Bring us back, O God; let your face shine forth, and we shall be saved.")
+new Liturgy(new Date("6 Dec 2026"), "2nd Sunday of Advent", "B", "Julian", ["Tell out my soul", "O come, O come emmanuel", "Hark! a herald voice is calling", "O lady, full of God's own grace"])
+new Liturgy(new Date("13 Dec 2026"), "3rd Sunday of Advent", "B", "Chris", ["On Jordan's bank", "Bread of life", "The light of Christ", "Our God Reigns"], ["God has chosen me"], "My soul shall exult in my God.")
+new Liturgy(new Date("20 Dec 2026"), "4th Sunday of Advent", "B", "Chris", ["Long ago, prophets knew", "Lo, he comes with clouds descending", "The angel Gabriel", "Holy virgin by God's decree"], ["Magnificat"], "I will sing for ever of your mercies, O Lord.")
+new Liturgy(new Date("24 Dec 2026"), "Vigil Mass", "B", "Chris", ["Once in Royal David's city", "Angels we have heard in heaven", "Hark the herald angels sing", "O Come all ye faithful"])
+new Liturgy(new Date("25 Dec 2026"), "Christmas Day", "B", "Chris", ["Unto us is born a Son", "The first Nowell", ["See amid the winter's snow"/*, "Away in a manger"*/], "O Come all ye faithful"], "", "All the ends of the earth have seen the salvation of our God.")
+new Liturgy(new Date("27 Dec 2026"), "The Feast of Holy Family", "B", "Chris", ["In the bleak mid-winter", "Now let your servant go in peace", "Bread of life", "Sing of Mary, pure and lowly"])
 //2nd/ 6th/ 17th /20th (A) Sunday of ordinary - 26th of July: "Teach Me, O God (Christopher Walker)"
 
 let nextLiturgy = allLiturgies.filter(x => x.date >= todaysDate);
-// nextLiturgy = [allLiturgies[allLiturgies.length - 4]]; //show latest liturgy on opening page (for easier adding)
+// nextLiturgy = [allLiturgies[allLiturgies.length - 1]]; //show latest liturgy on opening page (for easier adding)
 
 
 
@@ -1793,6 +1800,8 @@ if (nextLiturgy[0] !== undefined) {
     wrapper.querySelector("#nextDate").textContent = ordinal(nextLiturgy[0].date.toLocaleDateString(undefined, { day: "numeric" })) + " of " + nextLiturgy[0].date.toLocaleDateString(undefined, { month: "long" });
     wrapper.querySelector("#nextOccasion").textContent = nextLiturgy[0].occasion;
     let x = 0;
+    console.log(nextLiturgy[0].hymn);
+
     //populate hymn titles with nexthymn object
     const liturgyHymnObject = nextLiturgy[0].hymn
     // console.log(Object.entries(liturgyHymnObject));
@@ -1869,17 +1878,24 @@ if (nextLiturgy[0] !== undefined) {
     }
     //populate hymn titles with nexthymn object
     function populateInstrumentals() {
-        nextLiturgy[0].instrumental.forEach((hymn, idx) => {
+        const instrumentalOptions = Object.values(nextLiturgy[0].instrumental); // {entrance: "blah", offertory: "blah"}
+        console.log(instrumentalOptions)
+        console.log(instrumentalOptions[0]);
+
+
+        instrumentalOptions.forEach((hymn, idx) => {
             const hymnText = wrapper.querySelector(`#extra${idx}`);
             const hymnRef = wrapper.querySelector(`#extraReference${idx}`);
-            if (nextLiturgy[0].instrumental[idx]) {
-                hymnText.textContent = nextLiturgy[0].instrumental[idx].title;
-                hymnRef.textContent = nextLiturgy[0].instrumental[idx].hymnNumber;
+            if (instrumentalOptions[idx]) {
+                hymnRef.textContent = instrumentalOptions[idx].hymnNumber;
+                hymnText.textContent = instrumentalOptions[idx].title;
             } else {
                 hymnText.textContent = "Undefined"
                 hymnRef.textContent = "___";
             }
         })
+
+
     }
 
     // if (nextLiturgy[0].instrumental) {
