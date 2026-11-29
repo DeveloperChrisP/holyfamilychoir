@@ -1041,9 +1041,27 @@ hr {
 	grid-template-columns: min-content 1fr;
 	gap: 0.5rem;
 	align-items: baseline;
+	bottom: 1px;
 	text-align: left;
 	width: 100%;
 }
+
+.nextHymns h5.hymnPosition {
+	grid-column: span 2;
+	font-size: 1rem;
+	line-height: 1rem;
+	margin-left: 3rem;
+	text-decoration: underline;
+	color: var(--liturgyCategoriesColour);
+	/* text-shadow: var(--liturgyCategoriesTextShadow) black; */
+	text-shadow: 1px 1px var(--liturgyCategoriesTextShadow);
+}
+#nextHymns h6 {
+	line-height: 1.8rem;
+}
+/* #nextHymns{
+	grid-template-columns: 
+} */
 div.nextHymns {
 	display: flex;
 	/* width: 100%; */

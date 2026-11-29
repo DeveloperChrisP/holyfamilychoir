@@ -631,12 +631,12 @@ new Liturgy(new Date("6 Dec 2026"), "2nd Sunday of Advent", "B", "Julian", ["Tel
 new Liturgy(new Date("13 Dec 2026"), "3rd Sunday of Advent", "B", "Chris", ["On Jordan's bank", "Bread of life", "The light of Christ", "Our God Reigns"], ["God has chosen me"], "My soul shall exult in my God.")
 new Liturgy(new Date("20 Dec 2026"), "4th Sunday of Advent", "B", "Chris", ["Long ago, prophets knew", "Lo, he comes with clouds descending", "The angel Gabriel", "Holy virgin by God's decree"], ["Magnificat"], "I will sing for ever of your mercies, O Lord.")
 new Liturgy(new Date("24 Dec 2026"), "Vigil Mass", "B", "Chris", ["Once in Royal David's city", "Angels we have heard in heaven", "Hark the herald angels sing", "O Come all ye faithful"])
-new Liturgy(new Date("25 Dec 2026"), "Christmas Day", "B", "Chris", ["Unto us is born a Son", "The first Nowell", ["See amid the winter's snow"/*, "Away in a manger"*/], "O Come all ye faithful"], "", "All the ends of the earth have seen the salvation of our God.")
+new Liturgy(new Date("25 Dec 2026"), "Christmas Day", "B", "Chris", ["Unto us is born a Son", "The first Nowell", ["See amid the winter's snow", "Away in a manger"], "O Come all ye faithful"], "", "All the ends of the earth have seen the salvation of our God.")
 new Liturgy(new Date("27 Dec 2026"), "The Feast of Holy Family", "B", "Chris", ["In the bleak mid-winter", "Now let your servant go in peace", "Bread of life", "Sing of Mary, pure and lowly"])
 //2nd/ 6th/ 17th /20th (A) Sunday of ordinary - 26th of July: "Teach Me, O God (Christopher Walker)"
 
 let nextLiturgy = allLiturgies.filter(x => x.date >= todaysDate);
-// nextLiturgy = [allLiturgies[allLiturgies.length - 1]]; //show latest liturgy on opening page (for easier adding)
+// nextLiturgy = [allLiturgies[allLiturgies.length - 2]]; //show latest liturgy on opening page (for easier adding)
 
 
 
@@ -1800,20 +1800,22 @@ if (nextLiturgy[0] !== undefined) {
     wrapper.querySelector("#nextDate").textContent = ordinal(nextLiturgy[0].date.toLocaleDateString(undefined, { day: "numeric" })) + " of " + nextLiturgy[0].date.toLocaleDateString(undefined, { month: "long" });
     wrapper.querySelector("#nextOccasion").textContent = nextLiturgy[0].occasion;
     let x = 0;
-    console.log(nextLiturgy[0].hymn);
 
     //populate hymn titles with nexthymn object
     const liturgyHymnObject = nextLiturgy[0].hymn
+    console.log(Object.keys(liturgyHymnObject));
     // console.log(Object.entries(liturgyHymnObject));
     Object.entries(liturgyHymnObject).forEach((hymn, idx) => {
 
         const hymnText = wrapper.querySelector(`#hymn${idx}`);
         const hymnRef = wrapper.querySelector(`#hymnReference${idx}`);
+        const hymnPosition = wrapper.querySelector(`#hymnPosition${idx}`)
         if (hymn[1]) {
+            hymnPosition.textContent = Object.keys(liturgyHymnObject)[idx]
             hymnText.textContent = hymn[1].title;
             hymnRef.textContent = hymn[1].hymnNumber;
         } else {
-            hymnText.textContent = "Undefined";
+            hymnText.textContent = "Undefined"; ``
             hymnRef.textContent = "Undefined";
         }
         x++;
