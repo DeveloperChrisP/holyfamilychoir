@@ -68,7 +68,7 @@ function Liturgy(date, occasion, year, selector, hymn, instrumental, psalm, alle
     this.year = year;
     this.selector = selector;
     this.hymn = grabHymnObject(hymn);
-    this.instrumental = grabHymnObject(instrumental);
+    this.instrumental = grabInstrumentalObject(instrumental);
     this.psalm = grabPsalmObject(psalm);
     this.alleluia = grabAlleluiaObject(alleluia);
 
@@ -1776,7 +1776,8 @@ wrapper.querySelector(".acclamations").addEventListener("click", function (e) {
 wrapper.querySelector(".liturgyContents.hymns.selected").addEventListener("click", function () {
     allHymns = originalHymns;
     if (nextLiturgy[0].instrumental == undefined) { allHymns = (nextLiturgy[0].hymn) } else {
-        allHymns = (nextLiturgy[0].hymn).concat(nextLiturgy[0].instrumental);
+        // allHymns = (nextLiturgy[0].hymn).concat(nextLiturgy[0].instrumental);
+        allHymns = Object.assign((nextLiturgy[0].hymn), (nextLiturgy[0].instrumental));
     }
 
     // .concat(nextLiturgy[0].instrumental);
@@ -2018,7 +2019,71 @@ function grabHymnObject(hymnTitleArray) {
         return hymnObject;
     }
 }
+function grabInstrumentalObject(hymnTitleArray) {
+    // console.log(hymnTitleArray);
 
+    //return array of hymn objects (up to 8) depending on how many are requested in 'new liturgy'
+
+    if (hymnTitleArray !== undefined && hymnTitleArray !== "") {
+        var hymns = [];
+        let hymnObject = {};
+
+        // const hymnOccasion = ["Entrance", "Offertory", "Communion", "Ressesional"]
+        let x;
+        let y = 0;
+        hymnTitleArray.forEach((input, idx) => {
+            const hymnOccasion = `Optional${idx}`
+
+
+
+            if (Object.prototype.toString.call(input) == "[object String]") {
+
+                const hymn = allHymns.filter(x => (x.title.toLowerCase().replace(/,/g, "") == input.toLowerCase().replace(/,/g, "")))[0];
+                if (typeof x == "number") {
+                    hymnObject[hymnOccasion] = hymn
+                    x++;
+                } else {
+                    hymnObject[hymnOccasion] = hymn
+                }
+                // console.log(idx) ;
+                // console.log(x);
+
+
+            }
+
+            else if (Object.prototype.toString.call(input) == "[object Array]") {
+
+                input.forEach((input, index) => {
+
+                    const hymn = allHymns.filter(x => (x.title.toLowerCase().replace(/,/g, "") == input.toLowerCase().replace(/,/g, "")))[0];
+                    if (typeof x == "number") {
+                        hymnObject[`${hymnOccasion} ${[index + 1]}`] = hymn;
+
+                    } else {
+                        hymnObject[`${hymnOccasion} ${[index + 1]}`] = hymn
+
+                    }
+                })
+                if (typeof x == "number") { x++; }
+            }
+
+            else if (Object.prototype.toString.call(input) == "[object Object]") {
+
+                const hymn = allHymns.filter(x => (x.title.toLowerCase().replace(/,/g, "") == Object.entries(input)[0][1].toLowerCase().replace(/,/g, "")))[0];
+
+                hymnObject[Object.entries(input)[0][0]] = hymn;
+                x = idx - y;
+                y++;
+
+                // console.log(x);
+
+            }
+
+        })
+        // console.log(hymnObject);
+        return hymnObject;
+    }
+}
 
 
 
