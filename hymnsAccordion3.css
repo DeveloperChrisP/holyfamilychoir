@@ -1093,7 +1093,8 @@ div.nextHymns {
 	margin: 1rem 0 0.5rem 0;
 }
 
-.container2 {
+.container2,
+#extras-container {
 	display: flex;
 	flex-direction: column;
 	min-height: 20rem;

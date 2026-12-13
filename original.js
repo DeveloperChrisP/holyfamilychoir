@@ -1246,6 +1246,9 @@ document.querySelector(".liturgyPlan .flex-container").addEventListener("click",
             if (document.getElementById("dateTitle") !== null) {
                 document.getElementById("dateTitle").remove();
             }
+            if (document.getElementById("extras-container") !== null) {
+                document.getElementById("extras-container").remove();
+            }
 
             liturgyPlan.querySelector(".acclamationsTitle").classList.add("selected");
             // liturgyPlan.querySelector(".hymnsTitle", ".hymns").classList.remove("selected");
@@ -1279,6 +1282,9 @@ document.querySelector(".liturgyPlan .flex-container").addEventListener("click",
             if (document.getElementById("dateTitle") !== null) {
                 document.getElementById("dateTitle").remove();
             }
+            if (document.getElementById("extras-container") !== null) {
+                document.getElementById("extras-container").remove();
+            }
             break;
         case "Upcoming":
             generateLiturgyButtons("remove")
@@ -1306,6 +1312,10 @@ document.querySelector(".liturgyPlan .flex-container").addEventListener("click",
             }
             // document.getElementById("nextPsalm").remove();
             // document.getElementById("alleluia").remove();
+            if (document.getElementById("extras-container") !== null) {
+                document.getElementById("extras-container").remove();
+            }
+
             const futureTitles = wrapper.querySelectorAll(".futureServices h4")
 
             if ((allLiturgies.filter(x => x.date > todaysDate)[1]) != undefined) { futureTitles[0].textContent = allLiturgies.filter(x => x.date > todaysDate)[1].occasion; }
@@ -1347,7 +1357,10 @@ document.querySelector(".liturgyPlan .flex-container").addEventListener("click",
             // document.getElementById("psalm").remove()
             // document.getElementById("alleluia").remove()
             if (document.getElementById("offExtra") === null) {
-                addExtras(offertoryExtras, document.querySelector(".container2"));
+                const extrasContainer = createElement('div', 'extras-container', 'container');
+
+                document.querySelector(".container2").append(extrasContainer)
+                addExtras(offertoryExtras, document.querySelector("#extras-container"));
                 // , extra.img, extra.sheetMusic, extra.vocalPart, extra.imgTimer);
             }// addExtras(extra2.title, extra.img, extra2.sheetMusic, extra.vocalPart, extra.imgTimer);
 
@@ -1372,7 +1385,9 @@ document.querySelector(".liturgyPlan .flex-container").addEventListener("click",
             if (document.getElementById("alleluia") !== null) {
                 document.getElementById("alleluia").remove();
             }
-
+            if (document.getElementById("extras-container") !== null) {
+                document.getElementById("extras-container").remove();
+            }
 
             // liturgyPlan.querySelector("hr").remove();
             // liturgyPlan.querySelector("h3.allHymns").remove();
@@ -1894,7 +1909,7 @@ if (nextLiturgy[0] !== undefined) {
 
     //populate hymn titles with nexthymn object
     const liturgyHymnObject = nextLiturgy[0].hymn
-    console.log(Object.keys(liturgyHymnObject));
+    // console.log(Object.keys(liturgyHymnObject));
     // console.log(Object.entries(liturgyHymnObject));
     Object.entries(liturgyHymnObject).forEach((hymn, idx) => {
 
@@ -1972,8 +1987,8 @@ if (nextLiturgy[0] !== undefined) {
     //populate hymn titles with nexthymn object
     function populateInstrumentals() {
         const instrumentalOptions = Object.values(nextLiturgy[0].instrumental); // {entrance: "blah", offertory: "blah"}
-        console.log(instrumentalOptions)
-        console.log(instrumentalOptions[0]);
+        // console.log(instrumentalOptions)
+        // console.log(instrumentalOptions[0]);
 
 
         instrumentalOptions.forEach((hymn, idx) => {
@@ -2960,4 +2975,11 @@ function generateFullHymnArticles() {
     }
     document.querySelector("div.container2").append(listOfLiturgies);
 
+}
+
+function createElement(type, id, classes) {
+    const element = document.createElement(type);
+    element.classList = classes;
+    element.id = id;
+    return element;
 }
