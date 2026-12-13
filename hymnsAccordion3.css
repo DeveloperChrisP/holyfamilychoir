@@ -234,7 +234,8 @@ i.fa-magnifying-glass {
 	/* transition: all calc(var(--_time)/4); */
 	/* min-height: 10rem; */
 }
-#panel4.open {
+#panel4.open,
+#extrasVideo1 {
 	flex-basis: calc(
 		100vh -
 			((var(--_panel-padding) * 2) + var(--_button-size) + var(--_panel-gap))
@@ -483,7 +484,13 @@ i.fa-magnifying-glass {
 
 	/* margin-left: calc(var(--_button-size) + var(--_panel-gap)); */
 }
-
+[id^="extrasVideo"] iframe {
+	/* id starts with extrasVideo */
+	width: 100%;
+	aspect-ratio: 1;
+	border-radius: 10px;
+	margin-top: 1rem;
+}
 .accordion_content iframe {
 	width: calc(95% - (var(--_button-size) + var(--_panel-gap)));
 	width: calc(95% - (2rem));
@@ -1090,7 +1097,7 @@ div.nextHymns {
 	display: flex;
 	flex-direction: column;
 	min-height: 20rem;
-	gap: 0rem;
+	gap: 0.5rem;
 	align-items: center;
 	width: 100%;
 }

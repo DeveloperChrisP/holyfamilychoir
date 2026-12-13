@@ -11,7 +11,19 @@ const allPsalms = [];
 const allAlleluiaVerses = [];
 
 const todaysDate = new Date();
-const offertoryExtras = ["Taste & See"];
+const offertoryExtras =
+    ["Taste & See",
+        "God has chosen me",
+        "Magnificat",
+        "We come to your feast",
+        "Come to the river",
+        "This little light of mine",
+        "Bread of life",
+        "Eat this bread",
+        "10,000 reasons",
+        "In Christ alone",
+        "Turn to me"
+    ];
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
@@ -870,7 +882,7 @@ function addExtras(hymnTitle, whereToAppend) {
     hymnTitle.forEach((title, idx) => {
         idx++;
         const hymn = allHymns.find((element) => element.title === title)
-        // console.log(hymn);
+
 
 
 
@@ -885,7 +897,7 @@ function addExtras(hymnTitle, whereToAppend) {
         extra.id = `offExtra${idx}`;
         extra.classList.add("extra");
         extra.innerHTML = `
-        <summary> <span id="psalmNumber">${hymn.title}</span> 
+        <summary> <span id=extraTitle${idx}>${hymn.title}</span> 
         </summary>
         `
         whereToAppend.append(extra);
@@ -963,22 +975,24 @@ function addExtras(hymnTitle, whereToAppend) {
         // console.log("Object.values = " + Object.values(psalmAudio)[0]);
         // console.log("Object.entries = " + Object.entries(psalmAudio)[0]);
 
+        if (hymn.vocalPart !== undefined && hymn.vocalPart !== "") {
+            const mediaPlayer = document.createElement("div");
+            mediaPlayer.classList = "product__mediaPlayer";
+            mediaPlayer.id = `mediaPlayer${idx}`;
+            // console.log(hymn.vocalPart);
 
-        const mediaPlayer = document.createElement("div");
-        mediaPlayer.classList = "product__mediaPlayer";
-        mediaPlayer.id = "mediaPlayer";
-        if (typeof ExtrasAudio == "string") {
-            mediaPlayer.innerHTML = `             
+            if (typeof hymn.vocalPart == "string") {
+                mediaPlayer.innerHTML = `             
                 <h3 class="mediaPlayer__title">Audio Player</h3>
                 <div class="flexContainer">
-                <div id="mediaPlayer__light" class= "melody selected"></div>
-                <h4 id="mediaPlayer__description"> ${hymnTitle} - Melody</h4>
+                <div id="$mediaPlayer__light${idx}" class= "melody selected"></div>
+                <h4 id="mediaPlayer__description${idx}"> ${hymnTitle} - Melody</h4>
                 </div>
                 <div class="mediaPlayer__audioDiv">
-                <audio controls preload="metadata" src="${ExtrasAudio}" class="mediaPlayer__audio"></audio>
+                <audio controls preload="metadata" src="${hymn.vocalPart}" class="mediaPlayer__audio"></audio>
                 </div>`
-        } else {
-            mediaPlayer.innerHTML = `             
+            } else {
+                mediaPlayer.innerHTML = `             
                 <div class="container">
                 <svg class="accordion_icon" aria-hidden="true">
                 <use xlink:href="#headphones"></use>
@@ -986,63 +1000,138 @@ function addExtras(hymnTitle, whereToAppend) {
                 <h3 class="mediaPlayer__title">Audio Player</h3>
                 </div>
                 <div class="flexContainer">
-                <div id="mediaPlayer__light" class= "${Object.keys(hymn.vocalPart)[0].toLowerCase()} selected"></div>
-                <h4 id="mediaPlayer__description"> ${hymnTitle} - ${Object.keys(hymn.vocalPart)[0]}</h4>
+                <div id="mediaPlayer__light${idx}" class= "${Object.keys(hymn.vocalPart)[0].toLowerCase()} selected"></div>
+                <h4 id="mediaPlayer__description${idx}"> ${hymn.title} - ${Object.keys(hymn.vocalPart)[0]}</h4>
                 </div>
                 <div class="mediaPlayer__audioDiv">
-                <audio loop=true id="psalmAudio" controls preload="metadata" src="${Object.values(hymn.vocalPart)[0]}" class="mediaPlayer__audio"></audio>
+                <audio loop=true id="psalmAudio${idx}" controls preload="metadata" src="${Object.values(hymn.vocalPart)[0]}" class="mediaPlayer__audio"></audio>
                 
                 </div>
-                <ul id = "audioPartContainer" class = "product__audioCategory">
+                <ul id = "audioPartContainer${idx}" class = "product__audioCategory">
                 
                 </ul>
                 `
 
-        }
-
-
-        document.getElementById(`offExtra${idx}`).append(mediaPlayer)
-        // console.log(document.getElementById("psalmAudio"));
-        // console.log(document.getElementById(`extra${idx}`));
-
-        for (const property in hymn.vocalPart) {
-            const part = document.createElement("li");
-            part.classList = "visible"
-
-            part.innerHTML = `<div class="audioCategory__light extra ${property.toLowerCase()}"></div>
-            <button class = "audioSelection">${property}</button>`
-            document.querySelector("#audioPartContainer").append(part)
-        }
-        const mediaPlayerButtons = document.querySelectorAll(`#offExtra${idx} #mediaPlayer #audioPartContainer button`)
-        const mediaPlayerLights = document.querySelectorAll(`#offExtra${idx} #mediaPlayer #audioPartContainer .audioCategory__light`)
-
-        activateButton(mediaPlayerButtons, mediaPlayerButtons[0], "active");
-        activateButton(mediaPlayerLights, mediaPlayerLights[0], "selected");
-
-        document.getElementById("audioPartContainer").addEventListener("click", (e) => {
-            const objKey = e.target.closest('button').textContent;
-            // console.log(psalmAudio[objKey]);
-            // console.log(hymn.vocalPart[objKey]);
-
-            document.getElementById("psalmAudio").setAttribute("src", hymn.vocalPart[objKey]);
-            document.getElementById("mediaPlayer__description").innerText = ` ${hymnTitle} - ${objKey}`;
-
-            const partArray = document.querySelectorAll(".audioCategory__light.extra");
-            for (let index = 0; index < partArray.length; index++) {
-                const element = partArray[index];
-                element.classList.remove("selected")
-                // console.log();
-                element.parentElement.lastElementChild.classList.remove("active")
             }
-            // console.log(document.querySelectorAll(`.audioCategory__light.psalm.${e.target.innerHTML.toLowerCase()}`))
-            // console.log(e.target.parentElement.firstElementChild)
-            e.target.parentElement.firstElementChild.classList.add("selected")
-            e.target.closest("button").classList.add("active");
-        })
-        // console.log(Object.values(ExtrasIMG)[0]);
-        //change extra images based on hymnTimer time
-        // imgChanger(document.getElementById("psalmAudio").currentTime);
-        // imgChanger();
+
+
+            document.getElementById(`offExtra${idx}`).append(mediaPlayer)
+            // console.log(document.getElementById("psalmAudio"));
+            // console.log(document.getElementById(`extra${idx}`));
+
+            for (const property in hymn.vocalPart) {
+                const part = document.createElement("li");
+                part.classList = "visible"
+
+                part.innerHTML = `<div class="audioCategory__light extra ${property.toLowerCase()}"></div>
+            <button class = "audioSelection">${property}</button>`
+                document.querySelector(`#audioPartContainer${idx}`).append(part)
+            }
+
+
+            const mediaPlayerButtons = document.querySelectorAll(`#offExtra${idx} #mediaPlayer${idx} #audioPartContainer${idx} button`)
+            const mediaPlayerLights = document.querySelectorAll(`#offExtra${idx} #mediaPlayer${idx} #audioPartContainer${idx} .audioCategory__light`)
+            // console.log(mediaPlayerButtons);
+
+            activateButton(mediaPlayerButtons, mediaPlayerButtons[0], "active");
+            activateButton(mediaPlayerLights, mediaPlayerLights[0], "selected");
+
+            document.getElementById(`audioPartContainer${idx}`).addEventListener("click", (e) => {
+                const objKey = e.target.closest('button').textContent;
+                // console.log(psalmAudio[objKey]);
+                // console.log(hymn.vocalPart[objKey]);
+
+                document.getElementById(`psalmAudio${idx}`).setAttribute("src", hymn.vocalPart[objKey]);
+                console.log(`mediaPlayer__description${idx}`);
+
+                document.getElementById(`mediaPlayer__description${idx}`).innerText = `${hymn.title} - ${objKey}`;
+
+                const partArray = document.querySelectorAll(".audioCategory__light.extra");
+                for (let index = 0; index < partArray.length; index++) {
+                    const element = partArray[index];
+                    element.classList.remove("selected")
+                    // console.log();
+                    element.parentElement.lastElementChild.classList.remove("active")
+                }
+                // console.log(document.querySelectorAll(`.audioCategory__light.psalm.${e.target.innerHTML.toLowerCase()}`))
+                // console.log(e.target.parentElement.firstElementChild)
+                e.target.parentElement.firstElementChild.classList.add("selected")
+                e.target.closest("button").classList.add("active");
+            })
+        }
+        //Add video to Offertory Extras articles
+
+        addVideoArticle(hymn.video);
+        function addVideoArticle(vidLink) {
+            const vidArticle = document.createElement('div');
+
+
+            vidArticle.classList = "product__mediaPlayer";
+            vidArticle.id = `extrasVideo${idx}`;
+
+
+
+
+            vidArticle.innerHTML = `             
+                <div class="container">
+                <svg class="accordion_icon" aria-hidden="true">
+                <use xlink:href="#youTube"></use>
+                </svg>
+                <h3 class="mediaPlayer__title">Video Player</h3>
+                </div>
+                
+                <iframe frameborder="1" src="${vidLink}" allow="fullscreen" loading="lazy" width="auto" height="auto" referrerpolicy="no-referrer-when-downgrade" allow="compute-pressure"></iframe>
+                `
+
+
+
+            document.getElementById(`offExtra${idx}`).append(vidArticle)
+
+            /*
+            vidArticle.id = `extrasVideo${idx}`;
+            vidArticle.classList = ('accordion_panel panel accordion_open open plusGap');
+
+            vidArticle.innerHTML = `<h2 class="panel_heading visible" id="panel4_heading${idx}">
+                       <button class="accordion_trigger" aria-controls="panel4_content" aria-expanded="false">
+                          <span class="accordion_title" id="panel4_title${idx}">Video</span>
+                          <svg class="accordion_icon" aria-hidden="true">
+                             <use xlink:href="${vidLink}"></use>
+                       </svg>
+                         </button>
+                        <button class="closePanel"><span class="x">x</span></button>
+                   </h2>
+
+                    <div class="accordion_content" id="panel4_content${idx}" aria-labelledby="panel4_heading" aria-hidden="true"
+                       role="region">
+                        <iframe frameborder="1" src="${vidLink}" allow="fullscreen" loading="lazy" width="auto" height="auto"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          referrerpolicy="no-referrer-when-downgrade"></iframe>
+                       <img src="./images/danSchutteMass.png" alt="" class="accordion_image">
+                    </div>`
+*/
+            // document.getElementById(`offExtra${idx}`).appendChild(vidArticle);
+            /* 
+            <div id="panel4" class="accordion_panel panel accordion_open open plusGap">
+                <h2 class="panel_heading visible" id="panel4_heading">
+                    <button class="accordion_trigger" aria-controls="panel4_content" aria-expanded="false">
+                        <span class="accordion_title" id="panel4_title">Video</span>
+                        <svg class="accordion_icon" aria-hidden="true">
+                            <use xlink:href="#youTube"></use>
+                        </svg>
+                    </button>
+                    <button class="closePanel"><span class="x">x</span></button>
+                </h2>
+
+                <div class="accordion_content" id="panel4_content" aria-labelledby="panel4_heading" aria-hidden="true" role="region">
+                    <iframe frameborder="1" src="https://www.youtube.com/embed/OeLA1LhqFA4?si=Y_jd5YhNoRzLi9ae" allow="fullscreen" loading="lazy" width="auto" height="auto" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <img src="./images/danSchutteMass.png" alt="" class="accordion_image">
+                </div>
+            </div>
+            */
+
+        }
+
+
         function imgChanger() {
             let imgCount;
             // if (startTime > Timer) { imgCount = Math.floor(startTime / Timer) }
