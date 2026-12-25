@@ -647,11 +647,13 @@ new Liturgy(new Date("13 Dec 2026"), "3rd Sunday of Advent", "B", "Chris", ["On 
 new Liturgy(new Date("20 Dec 2026"), "4th Sunday of Advent", "B", "Chris", ["Long ago, prophets knew", "Lo, he comes with clouds descending", "The angel Gabriel", "Holy virgin by God's decree"], ["Magnificat"], "I will sing for ever of your mercies, O Lord.")
 new Liturgy(new Date("24 Dec 2026"), "Vigil Mass", "B", "Chris", ["Once in Royal David's city", "Angels we have heard in heaven", "Hark the herald angels sing", "O Come all ye faithful"])
 new Liturgy(new Date("25 Dec 2026"), "Christmas Day", "B", "Chris", ["Unto us is born a Son", "The first Nowell", ["See amid the winter's snow", "Away in a manger"], "O Come all ye faithful"], "", "All the ends of the earth have seen the salvation of our God.")
+new Liturgy(new Date("26 Dec 2026"), "Mass of St Stephen", "B", "Chris", ["Ding dong! merrily on high", "Unto us is born a Son", "Once in royal David's city", "Joy to the world"])
 new Liturgy(new Date("27 Dec 2026"), "The Feast of Holy Family", "B", "Chris", ["In the bleak mid-winter", "Now let your servant go in peace", "Bread of life", "Sing of Mary, pure and lowly"])
+new Liturgy(new Date("3rd Jan 2027"), "2nd Sunday of Christmas", "B", "Chris", ["As with gladness men of old", "Once in royal David's City", "Christ be our light", "Virgin wholly marvellous"])
 //2nd/ 6th/ 17th /20th (A) Sunday of ordinary - 26th of July: "Teach Me, O God (Christopher Walker)"
 
 let nextLiturgy = allLiturgies.filter(x => x.date >= todaysDate);
-// nextLiturgy = [allLiturgies[allLiturgies.length - 2]]; //show latest liturgy on opening page (for easier adding)
+// nextLiturgy = [allLiturgies[allLiturgies.length - 3]]; //show latest liturgy on opening page (for easier adding)
 
 
 
